@@ -23,6 +23,28 @@ Download the data bundle from [Hugging Face](https://huggingface.co/datasets/age
 
 Move `data/` and `resources/` into `starter-kit/`, beside `run.py`. Allow about 18 GB for the extracted bundle, plus space for Docker images. The supplied indexes are ready to use.
 
+After the move, the directory looks like this:
+
+```text
+starter-kit/
+├── run.py  config.yaml  requirements.txt
+├── algorithms/      baselines/, methods/, service on port 8765
+├── environments/    one adapter per dataset
+├── docker/          launch.py, compose.yaml, Dockerfile.official, Dockerfile.algorithm
+├── data/            20 MB   task lists and the trajectory library you retrieve from
+│   ├── alfworld/    tasks.jsonl  trajectories.jsonl
+│   ├── hotpotqa/    tasks.jsonl  trajectories.jsonl
+│   └── webshop/     tasks.jsonl  trajectories.jsonl
+└── resources/       18 GB   world files, catalog and document database the environments load
+    ├── alfworld/    json_2.1.1/{train,valid_seen,valid_train,valid_unseen}/, logic/, detectors/
+    ├── hotpotqa/    documents.sqlite, tasks.jsonl, raw/*.parquet
+    └── webshop/     resources/full-v1/{catalog.sqlite,index/}, raw/*.json, tasks.jsonl
+```
+
+Both directories are mounted read-only into the official container at `/app/data` and `/app/resources`, so keep the layout exactly as extracted and keep them side by side.
+
+On Windows, extract with `tar -xf` or 7-Zip. Explorer silently drops files whose paths exceed 260 characters (some ALFWorld games ship such paths), and an episode using one of those games fails at run time.
+
 ## 3. Run a baseline
 
 From `starter-kit/`:
@@ -72,27 +94,60 @@ Replace the example path with your own method path.
 
 ## 5. Submit your method
 
-Export your algorithm image:
+A submission is **one zip file**, `submission.zip`. It holds the exported image and the files needed to
+rebuild it. The image is what gets evaluated; the source is what makes the result reproducible and
+auditable.
+
+Export the image first, for the `linux/amd64` platform:
 
 ```bash
 mkdir -p submission
 docker save my-algorithm:cpu -o submission/algorithm-image.tar
 ```
 
-Include:
+Put exactly these five items in `submission/`:
 
 ```text
 submission/
-├── algorithm-image.tar
-├── algorithms/
+├── algorithm-image.tar          # the exported image, linux/amd64
+├── algorithms/                  # your method, plus any model or index files it ships
 ├── docker/
 │   ├── Dockerfile.algorithm
 │   └── requirements.algorithm.txt
-├── .dockerignore
-└── README.md
+├── .dockerignore                # decides what enters the build context
+└── README.md                    # image tag, method path, build command, extra models or data
 ```
 
-Include all custom supporting files under `algorithms/`. Your submission README should give the image tag, method path, build command and details of any extra models or training data. Do not include API keys, the official image or benchmark data. See the [challenge website](https://wsdm2027-cup.github.io/agenticsearch/) for submission announcements.
+Archive them from inside `submission/`, naming each item so the dotfile is not skipped:
+
+```bash
+cd submission
+rm -f ../submission.zip         # zip updates an existing archive and would keep deleted entries
+zip -r ../submission.zip algorithm-image.tar algorithms docker .dockerignore README.md
+cd ..
+unzip -l submission.zip         # five items at the top level, nothing else
+sha256sum submission.zip > submission.zip.sha256
+```
+
+A correct `unzip -l` looks like this:
+
+```text
+  algorithm-image.tar
+  algorithms/methods/my_method.py
+  docker/Dockerfile.algorithm
+  docker/requirements.algorithm.txt
+  .dockerignore
+  README.md
+```
+
+Do not wrap the five items in a second `submission/` directory, and do not add `data/`, `resources/`,
+`results/` or `.git/`.
+
+`README.md` in the archive should state the image tag, the method path (for example
+`algorithms/methods/my_method.py`), the exact build command, and any extra model or training data with
+its source. Do not include API keys or any other credentials, the official agent image, or benchmark,
+development or test data. Keep the supplied interface and service files and the template's container
+settings. 
 
 ## 6. Scores and limits
 

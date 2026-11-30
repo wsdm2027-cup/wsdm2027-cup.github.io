@@ -66,6 +66,9 @@ li{padding-left:4px;margin-bottom:12px}
 .steps li{margin-bottom:16px}
 .steps li:last-child{margin-bottom:0}
 .steps li strong{color:var(--ink)}
+.steps .submit-items{margin:12px 0 14px;padding-left:24px;list-style:disc}
+.steps .submit-items li{margin:0 0 6px}
+.steps .submit-items li:last-child{margin-bottom:0}
 .note{font-size:14px;line-height:1.75;color:var(--muted)}
 .dataset-link{overflow-wrap:anywhere}
 .pending{color:#a64b16;font-weight:700;letter-spacing:.04em}
@@ -77,6 +80,20 @@ thead th{font-weight:700;color:var(--ink)}
 tbody th{font-weight:400;color:var(--ink)}
 .results-table td,.results-table thead th:not(:first-child){text-align:center}
 .score-formula{background:var(--pale);border-left:3px solid var(--blue);padding:20px 24px;margin:26px 0;line-height:1.75}
+.faq-item{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 4px 4px 0;background:#fbfcfd;margin-bottom:14px}
+.faq-item:last-child{margin-bottom:0}
+.faq-item summary{display:flex;align-items:flex-start;gap:12px;padding:16px 22px;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{flex:1;font-size:18px;line-height:1.45;margin:0}
+.faq-item summary::after{content:"+";flex:none;color:var(--blue);font-size:24px;line-height:1;font-weight:400}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{border-bottom:1px solid var(--line)}
+.faq-item summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.faq-answer{padding:16px 22px 18px}
+.faq-answer p{font-size:15.5px;line-height:1.7;margin:0 0 12px}
+.faq-answer p:last-child{margin-bottom:0}
+.faq-answer code{font-size:13.5px}
+@media(max-width:767px){.faq-item summary{padding:14px 16px}.faq-item summary h3{font-size:17px}.faq-answer{padding:14px 16px 16px}.faq-answer p{font-size:15px}}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .button-secondary{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .button-secondary:hover{background:var(--pale)}
@@ -124,6 +141,11 @@ code{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:va
 .timeline p{margin:0;color:var(--muted)}
 .timeline--past::before{background:#c3cdd6}
 .timeline--past .timeline-date,.timeline--past h3,.timeline--past p{color:#8d99a6;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8d99a6;text-decoration-skip-ink:none}
+/* Two deadlines fall on the same date, so that item gets a tinted card */
+.timeline--key{background:#eaf2fa;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:15px 20px 17px 23px}
+.timeline--key::before{left:-8px;top:17px;box-shadow:0 0 0 4px #eaf2fa}
+.timeline-tag{display:inline-block;margin-left:9px;padding:2px 9px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;vertical-align:2px}
+@media(max-width:480px){.timeline--key{padding:13px 16px 15px 20px}.timeline-tag{margin-left:7px}}
 .organizer-affiliation{color:var(--muted);font-size:16px;margin:0 0 26px}
 .organizer-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;list-style:none;padding:0;margin:0;text-align:left}
 .organizer-list li{padding:0;margin:0;min-width:0}

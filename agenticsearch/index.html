@@ -6,7 +6,7 @@
   <meta name="description" content="Agentic Search over Instruction Trajectories — a WSDM Cup 2027 challenge at ACM WSDM 2027, February 15–19, Hong Kong.">
   <meta name="theme-color" content="#eef3f7">
   <title>Agentic Search · WSDM Cup 2027</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script src="site.js" defer></script>
 </head>
 <body id="page-top">
@@ -15,7 +15,7 @@
     <div class="container nav-inner">
       <a class="navbar-brand" href="#page-top">Agentic Search</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Toggle navigation</span><span aria-hidden="true">☰</span></button>
-      <div class="nav-links" id="nav-links"><a href="#overview">Overview</a><a href="#prizes">Prizes</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a><a href="#participation">Participation</a><a href="#dates">Dates</a></div>
+      <div class="nav-links" id="nav-links"><a href="#overview">Overview</a><a href="#prizes">Prizes</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a><a href="#participation">Participation</a><a href="#faq">FAQ</a><a href="#dates">Dates</a></div>
     </div>
   </nav>
   <header class="hero">
@@ -132,7 +132,7 @@ object numbers or assume the same locations.</pre>
       <p>The overall score gives <strong>equal weight to the three domains</strong>. Each domain score is averaged over its tasks:</p>
       <ul><li><strong>ALFWorld:</strong> task success, scored as 0 or 1.</li><li><strong>WebShop:</strong> the environment reward, ranging from 0 to 1.</li><li><strong>HotpotQA:</strong> answer accuracy, scored as 0 or 1.</li></ul>
       <p class="score-formula"><strong>Overall score = (ALFWorld success rate + WebShop mean reward + HotpotQA accuracy) / 3</strong></p>
-      <p>The organizer evaluates the three datasets sequentially and averages their three mean scores. If two teams obtain the same mean score, the team with the smaller standard deviation across the three domain scores is ranked higher.</p>
+      <p>The organizer evaluates the three datasets sequentially and averages their three mean scores. If two teams obtain the same mean score, the team with the smaller standard deviation across the three domain scores is ranked higher. A team's final score is its best score among all valid submissions.</p>
       <h3>Validation baseline results</h3>
       <p>The three retrieval baselines differ only in how they select a reference trajectory; No Retrieval is shown as the no-reference floor.</p>
       <ul>
@@ -149,17 +149,25 @@ object numbers or assume the same locations.</pre>
       <div class="registration">
         <div class="registration-text">
           <h3>Registration Form</h3>
-          <p>Register your team before Feb 5, 2027. Registration opens on Nov 18, 2026.</p>
+          <p>Register your team before Dec 27, 2026. Registration opens on Nov 18, 2026.</p>
         </div>
         <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform?pli=1" target="_blank" rel="noopener">Open the registration form</a>
       </div>
 
       <p>All submissions are evaluated using the same organizer-controlled agent, model configuration, tools, and execution limits. Participants develop methods for retrieving and using historical trajectories. The starter kit currently uses Qwen3.5-9B; see the <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit">installation guide</a> for local setup.</p>
       <ol class="steps">
-        <li><strong>Register.</strong> Submit the registration form above. Registration closes on Feb 5, 2027, the same day as the submission deadline.</li>
+        <li><strong>Register.</strong> Submit the registration form above. New teams must register by Dec 27, 2026, which is also the mid-term submission cutoff; registration does not reopen afterwards.</li>
         <li><strong>Install the starter kit and run a baseline.</strong> Follow the <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit">installation guide</a> to download the data, build both images and run a baseline. The <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit">starter kit</a> provides the runtime and four baselines; download the trajectory corpora, development tasks and environment resources separately. One command starts the official and algorithm containers together. The starter runtime defaults to 300 seconds per task, 50 actions and 50 model calls. Methods may combine multiple references; the retrieval baselines use one by default.</li>
         <li><strong>Implement your method with a Docker image.</strong> Write your method in <code>algorithms/methods/</code>, rebuild your algorithm image (<a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit/docker">docker/</a>), and evaluate it on the development tasks. The algorithm runs on CPU, with model files prepared in the image for offline use.</li>
-        <li><strong>Export the image and submit it.</strong> Submit the exported algorithm image (<code>algorithm-image.tar</code>), matching source code and Docker build files. Include a README with the image tag, method path (such as <code>algorithms/methods/my_method.py</code>) and any additional model details. See the <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit#5-submit-your-method">submission checklist</a>. Do not submit API keys or benchmark data. The submission portal opens on Dec 4, 2026, and the final submission deadline is Feb 5, 2027.</li>
+        <li><strong>Export the image and submit one zip.</strong> Build a single <code>submission.zip</code>. Unzipping it must give these five items at the top level, never a second <code>submission/</code> folder:
+          <ul class="submit-items">
+            <li><code>algorithm-image.tar</code> &mdash; the exported image, built for <code>linux/amd64</code></li>
+            <li><code>algorithms/</code> &mdash; your method and any model files it ships</li>
+            <li><code>docker/Dockerfile.algorithm</code> and <code>docker/requirements.algorithm.txt</code></li>
+            <li><code>.dockerignore</code> &mdash; decides what enters the build context, and is easy to lose when zipping</li>
+            <li><code>README.md</code> &mdash; image tag, method path, build command, any extra models or data</li>
+          </ul>
+          Packaging commands and the checksum step are in the <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit#5-submit-your-method">submission checklist</a>. Do not submit API keys or benchmark data. The submission portal opens on Dec 4, 2026, and the final submission deadline is Feb 5, 2027.</li>
       </ol>
 
       <div class="limit">
@@ -169,15 +177,83 @@ object numbers or assume the same locations.</pre>
       <ul class="resources"><li><strong>Code and installation guide:</strong> <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/tree/main/starter-kit">GitHub starter kit</a></li><li><strong>Data:</strong> <a href="https://huggingface.co/datasets/agentic-search-review-team/agentic-search">Hugging Face dataset</a></li><li><strong>Submission portal:</strong> <span class="pending">opens Dec 4, 2026 &middot; link TBD</span></li><li><strong>Questions and discussion:</strong> <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues">open an issue on GitHub</a> or email <a href="mailto:wsdm_cup_2027@163.com">wsdm_cup_2027@163.com</a></li></ul>
     </section>
 
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <p class="note">Clarifications confirmed by the organizers. Select a question to expand its answer. For anything not covered here, <a href="https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues">open an issue</a> or email <a href="mailto:wsdm_cup_2027@163.com">wsdm_cup_2027@163.com</a>.</p>
+
+      <details class="faq-item">
+        <summary><h3>Who may participate, and how large can a team be?</h3></summary>
+        <div class="faq-answer">
+          <p>There are <strong>no restrictions</strong> based on country or region, participant status or institutional affiliation, or team size. The only restriction is that <strong>each person may be a member of one team only</strong>. Registering the same person in several teams, or registering several teams from the same group of people to obtain additional submission attempts, is not allowed, and such registrations may be rejected.</p>
+          <p>In-person attendance is <strong>not required</strong>. A prize-winning team may present online and remains eligible to claim the prize.</p>
+          <p>Participants in regions where receiving a prize payment online is difficult may ask another member of the same team to claim it on their behalf, or attend in person to collect the cash prize.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>What may guidance contain?</h3></summary>
+        <div class="faq-answer">
+          <p>Guidance gives the fixed official agent information that helps it solve the task. It may include domain-specific hints, facts extracted from the current task's observations and history, a summary of the current task state, historical experience, statistics, reminders based on the interaction history (for example, changing strategy or submitting an answer), and other useful information. It is <strong>not limited to</strong> the original text of retrieved trajectories.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>Can my method keep state across hidden tasks?</h3></summary>
+        <div class="faq-answer">
+          <p>Yes. Algorithms may use observations and interaction histories from earlier tasks within the same evaluation run to update their own indexes or experience summaries and help solve later tasks. The official trajectory corpus <strong>remains unchanged</strong>. All teams follow the same task order, and each full evaluation run starts independently.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>May I use additional data, and what can go into the image?</h3></summary>
+        <div class="faq-answer">
+          <p>Additional data that complies with the competition rules, publicly available training data, and self-generated trajectories may be used for offline training and local experimentation. Model parameters learned from them may be included in the submitted image, provided the relevant data sources are disclosed. The official trajectory corpus is used during evaluation. Submitted images <strong>must not</strong> contain additional trajectory corpora or task-answer databases.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>How is <code>task_id</code> used?</h3></summary>
+        <div class="faq-answer">
+          <p><code>task_id</code> identifies a task and <strong>should not be used to solve it</strong>. Task IDs passed to algorithms in the final evaluation contain no task-type or room information. The <code>task_id</code> values in the public trajectory corpus remain unchanged.</p>
+          <p>When specific trajectories are used, include the <code>task_id</code> values of those corpus rows in <code>retrieved_ids</code>. Otherwise the field may be left empty. Trajectories used only for offline training do not need to be listed. The field is used for logging and review only and <strong>does not affect scoring</strong>.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>Is there a separate limit on guidance or on <code>get_guidance</code> / <code>reset</code>?</h3></summary>
+        <div class="faq-answer">
+          <p>No separate token limit is set for guidance, and no separate time limit is set for <code>get_guidance</code> or <code>reset</code>. The per-task budget still applies, and runs that get stuck or consume excessive resources may be stopped.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>What should I expect in the hidden test set?</h3></summary>
+        <div class="faq-answer">
+          <p>The test set includes new tasks and scenarios as well as more complex combinations of requirements. Environment interfaces, action syntax, tools, system prompts, and execution budgets are <strong>the same as in the starter kit</strong>: 300 seconds, 50 action attempts, and 50 model calls per task. The specific test tasks and their distribution are not disclosed.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary><h3>Who pays for model API calls and compute?</h3></summary>
+        <div class="faq-answer">
+          <p>Costs are handled separately for development and for the official evaluation.</p>
+          <p>While developing and testing your own method, model API usage, your own hardware or rented compute, and any third-party services you rely on are the team's responsibility. Runs launched locally with the starter kit are billed to the account and key you configure.</p>
+          <p>The official evaluation runs on the hidden test set are covered by the organizers. These runs use the organizers' own model configuration, so no API key or credit needs to be included with your submission, and teams are not charged for them.</p>
+        </div>
+      </details>
+
+    </section>
+
     <section id="dates">
       <h2>Important Dates</h2>
+      <p class="note">All dates and deadlines are in Hong Kong local time (UTC+8), including the Dec 27, 2026 registration and mid-term cutoff.</p>
       <ol class="timeline">
         <li class="timeline--past">
           <span class="timeline-date">Oct 17, 2026</span>
           <h3>Data and starter kit released</h3>
           <p>Trajectories, development tasks and environment resources are published.</p>
         </li>
-        <li>
+        <li class="timeline--past">
           <span class="timeline-date">Nov 18, 2026</span>
           <h3>Registration opens</h3>
           <p>Teams register by filling in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform?pli=1" target="_blank" rel="noopener">Google Form</a>.</p>
@@ -187,25 +263,30 @@ object numbers or assume the same locations.</pre>
           <h3>Submission portal opens</h3>
           <p>The portal accepts user submission from this date. Every submission counts towards the team's five-attempt limit.</p>
         </li>
+        <li class="timeline--key">
+          <span class="timeline-date">Dec 27, 2026<span class="timeline-tag">Key deadline</span></span>
+          <h3>Registration closes &middot; Mid-term submissions close</h3>
+          <p><strong>New teams must register by this date</strong>; registration does not reopen afterwards. Submissions received by Dec 27 are scored for the mid-term leaderboard. Later submissions are still accepted until the final deadline, but they appear only in the final results.</p>
+        </li>
         <li>
           <span class="timeline-date">Jan 5, 2027</span>
           <h3>Mid-term results published</h3>
-          <p>Scores on the private test set are published for every registered team, based on valid submissions received before Jan 5. The leaderboard is not updated afterwards, and later submissions appear only in the final results. The final ranking is decided after the submission deadline (Feb 5, 2027).</p>
+          <p>Scores on the private test set are published for every registered team, based on valid submissions received before Dec 27, 2026. The leaderboard is not updated afterwards, and later submissions appear only in the final results. The final ranking is decided after the submission deadline (Feb 5, 2027).</p>
         </li>
         <li>
           <span class="timeline-date">Feb 5, 2027</span>
-          <h3>Submission deadline &middot; Registration closes</h3>
-          <p>Exported algorithm images, matching source and build files, and submission READMEs are due. Registration closes on the same day.</p>
+          <h3>Submission deadline</h3>
+          <p>Exported algorithm images, matching source and build files, and submission READMEs are due. This is the last day to submit; results from submissions made after Dec 27 appear only in the final ranking.</p>
         </li>
         <li>
           <span class="timeline-date">Feb 2027</span>
           <h3>Final results published</h3>
-          <p>Final scores are announced before the conference, together with the Gold, Silver and Bronze prize winners.</p>
+          <p>Final scores are announced before the conference, together with the Gold, Silver and Bronze prize winners. A team's final score is its best score among all valid submissions.</p>
         </li>
         <li>
           <span class="timeline-date">Feb 15&ndash;19, 2027</span>
           <h3>Presentations at ACM WSDM 2027</h3>
-          <p>The winning teams present their methods at ACM WSDM 2027 in Hong Kong.</p>
+          <p>The winning teams present their methods at ACM WSDM 2027 in Hong Kong. Online presentation is acceptable.</p>
         </li>
       </ol>
       <p class="note">Dates are provisional. Any change will be posted on this page.</p>

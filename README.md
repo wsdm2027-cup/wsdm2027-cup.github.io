@@ -17,7 +17,7 @@ so better retrieval of past experience makes a better agent. Prize pool **$10,00
 | I want to | Go to |
 |---|---|
 | Read the rules, task definition, evaluation and dates | <https://wsdm2027-cup.github.io/agenticsearch/> |
-| Register my team (opens Nov 18, 2026 · closes Feb 5, 2027) | [Registration form](https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform?pli=1) |
+| Register my team (opens Nov 18, 2026 · closes Dec 27, 2026) | [Registration form](https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform?pli=1) |
 | Download trajectories, development tasks and resources | [Hugging Face dataset](https://huggingface.co/datasets/agentic-search-review-team/agentic-search) |
 | Get the runtime, baselines and installation guide | [`starter-kit/`](starter-kit/README.md) |
 | Submit my image (portal opens Dec 4, 2026) | Portal link TBD — announced on the challenge site |
@@ -51,7 +51,7 @@ Only the middle step is yours. Practical constraints:
 | Scoring | mean of the three domain means |
 | Submission limit | **5 attempts in total**, never reset |
 | Prize pool | $10,000 — 1 gold ($3,000), 2 silver ($2,000 each), 3 bronze ($1,000 each) |
-| Registration deadline | **Feb 5, 2027** (same day as the submission deadline) |
+| Registration deadline | **Dec 27, 2026** — new teams only; registration does not reopen |
 
 ## Important dates
 
@@ -59,8 +59,10 @@ The timeline is maintained on the challenge site so that it never drifts from th
 
 **<https://wsdm2027-cup.github.io/agenticsearch/#dates>**
 
-Three dates you cannot miss: registration opens **Nov 18, 2026**, the submission portal opens
-**Dec 4, 2026**, and both the final submission deadline and registration close on **Feb 5, 2027**.
+Four dates you cannot miss: registration opens **Nov 18, 2026**, the submission portal opens
+**Dec 4, 2026**, registration and the mid-term cutoff fall on **Dec 27, 2026**, and the final
+submission deadline is **Feb 5, 2027**. Submissions received by Dec 27 appear on the mid-term
+leaderboard; later ones appear only in the final results.
 
 ## Data
 
@@ -147,25 +149,31 @@ Validation baselines from the starter kit; beating Dense Static is the first mil
 
 ## What you submit
 
-One exported Docker image plus the code and build files needed to rebuild it:
+**One zip file**, `submission.zip`. It holds the exported Docker image plus the code and build files
+needed to rebuild it. Unzipping it must give exactly these five items at the top level — no extra
+`submission/` folder, no `data/` or `results/`:
 
 ```text
-submission/
+submission.zip
 ├── algorithm-image.tar          # docker save my-algorithm:cpu -o submission/algorithm-image.tar
 ├── algorithms/                  # your method, plus any model files you ship
 ├── docker/
 │   ├── Dockerfile.algorithm
 │   └── requirements.algorithm.txt
-├── .dockerignore
+├── .dockerignore                # decides what enters the build context
 └── README.md                    # image tag, method path, build command, extra models or training data
 ```
 
-Rules that get submissions rejected:
+Export the image as `linux/amd64`; the archive is roughly its size, since the image is already
+compressed. The packaging commands and the checksum step are in
+[`starter-kit/README.md` §5](starter-kit/README.md#5-submit-your-method).
 
-- No API keys, credentials or secrets anywhere in the image or the code.
-- Do not include the official agent image or any benchmark/test data.
-- Keep the supplied interface and service files; keep the template's container settings.
-- The image must rebuild from the files you submit, and must run offline on CPU.
+Before you submit, check that:
+
+- There are no API keys, credentials or secrets anywhere in the image or the code.
+- There is no official agent image, benchmark data or test data.
+- The supplied interface and service files, and the template's container settings, are unchanged.
+- The image rebuilds from the files you submit, and runs offline on CPU.
 
 Each team gets **5 attempts in total** for the whole competition, counted from Dec 4, 2026 and never
 reset. See [`starter-kit/README.md` §5](starter-kit/README.md#5-submit-your-method) for the checklist.
