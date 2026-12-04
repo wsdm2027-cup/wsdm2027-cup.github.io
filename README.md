@@ -20,7 +20,7 @@ so better retrieval of past experience makes a better agent. Prize pool **$10,00
 | Register my team (opens Nov 18, 2026 · closes Dec 27, 2026) | [Registration form](https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform?pli=1) |
 | Download trajectories, development tasks and resources | [Hugging Face dataset](https://huggingface.co/datasets/agentic-search-review-team/agentic-search) |
 | Get the runtime, baselines and installation guide | [`starter-kit/`](starter-kit/README.md) |
-| Submit my image (portal opens Dec 4, 2026) | Portal link TBD — announced on the challenge site |
+| Submit my image (portal opens Dec 4, 2026) | [Submission portal](https://wsdm2027-submission-portal.wsdm2027-cup.workers.dev/) |
 | Ask a question | [Open an issue](https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues) or email <wsdm_cup_2027@163.com> |
 
 ## What you are building
@@ -176,7 +176,8 @@ Before you submit, check that:
 - The image rebuilds from the files you submit, and runs offline on CPU.
 
 Each team gets **5 attempts in total** for the whole competition, counted from Dec 4, 2026 and never
-reset. See [`starter-kit/README.md` §5](starter-kit/README.md#5-submit-your-method) for the checklist.
+reset. Upload the package through the [submission portal](https://wsdm2027-submission-portal.wsdm2027-cup.workers.dev/);
+see [`starter-kit/README.md` §5](starter-kit/README.md#5-submit-your-method) for the checklist.
 
 ## Organizers and contact
 
