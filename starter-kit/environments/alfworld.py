@@ -173,7 +173,7 @@ class AlfworldAdapter:
 Adapter = AlfworldAdapter
 
 
-def _play_offline(task_id, *, data_root, play):
+def _play_episode(task_id, *, data_root, play):
     adapter = AlfworldAdapter(data_root, task_id)
     try:
         adapter.reset()
@@ -182,8 +182,8 @@ def _play_offline(task_id, *, data_root, play):
         adapter.close()
 
 
-def run_offline_episodes(data_root, task_ids, play, *, workers=1):
-    """Run one game per task and return results in input order.
+def run_isolated_episodes(data_root, task_ids, play, *, workers=1):
+    """Run games in recycled worker processes and return results in input order.
 
     Pass a module-level function that takes a reset adapter and returns a
     picklable result. Call from a script guarded by if __name__ == "__main__".
@@ -193,7 +193,7 @@ def run_offline_episodes(data_root, task_ids, play, *, workers=1):
 
     # TextWorld 1.6.2 keeps a deleted libdownward.so mapped per game (~34 MB).
     # Worker exit releases it. Keep chunksize=1 so the limit counts games.
-    episode = partial(_play_offline, data_root=data_root, play=play)
+    episode = partial(_play_episode, data_root=data_root, play=play)
     with get_context("spawn").Pool(workers, maxtasksperchild=10) as pool:
         return pool.map(episode, task_ids, chunksize=1)
 

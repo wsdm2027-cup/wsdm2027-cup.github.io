@@ -74,29 +74,6 @@ Choose `alfworld`, `webshop`, `hotpotqa` or `all` (all 150 development tasks). O
 
 Results are under `results/containers_*/`; see each dataset's `summary.json` for its score. To use data stored elsewhere, add `--data /path/to/data --resources /path/to/resources` to check and run commands.
 
-### Offline ALFWorld checks
-
-The launcher already starts a fresh process per episode. For custom local tests that run many games, use `run_offline_episodes` instead of repeatedly creating adapters in one process. TextWorld 1.6.2 keeps about 34 MB of temporary planner data mapped per game after close. The helper recycles each worker after ten games to release those mappings.
-
-Save this example as a Python file in the starter kit and run it with the official dependencies, data and resources available. The callback receives an initialized adapter. Return a picklable result for each game.
-
-```python
-import json
-from pathlib import Path
-from environments.alfworld import run_offline_episodes
-
-
-def first_step(adapter):
-    return adapter.step(adapter.available_actions[0])
-
-
-if __name__ == "__main__":
-    root = Path("data/alfworld")
-    tasks = [json.loads(line)["task_id"] for line in (root / "tasks.jsonl").read_text().splitlines() if line.strip()]
-    results = run_offline_episodes(root, tasks, first_step)
-    print(len(results))
-```
-
 ## 4. Develop your algorithm
 
 Start with [algorithms/methods/example.py](algorithms/methods/example.py). Implement `create_algorithm(config)` and the `prepare`, `reset` and `get_guidance` methods described in [base.py](algorithms/base.py). Your method receives the task and observations and returns `Guidance(text, retrieved_ids)`.
