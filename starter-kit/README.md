@@ -133,12 +133,18 @@ A correct `unzip -l` looks like this:
 
 ```text
   algorithm-image.tar
+  algorithms/__init__.py
+  algorithms/base.py
+  algorithms/protocol.py
+  algorithms/service.py
   algorithms/methods/my_method.py
   docker/Dockerfile.algorithm
   docker/requirements.algorithm.txt
   .dockerignore
   README.md
 ```
+
+For an original method, keep these four supplied interface and service files unchanged in both the rebuild source and the exported algorithm image. Put custom implementation under `algorithms/methods/`. See the [organizer clarification in #16](https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues/16#issuecomment-7942471079).
 
 Do not wrap the five items in a second `submission/` directory, and do not add `data/`, `resources/`,
 `results/` or `.git/`.
