@@ -166,7 +166,9 @@ dataset (three tasks in total). A submission fails preliminary validation if the
 verification, if any individual smoke test returns an error, or if the smoke test exceeds 2400 seconds
 (40 minutes). A submission that fails preliminary validation is given one renewal opportunity. A
 renewal does not count toward the five-submission limit and does not change the original submission
-time, and each submission can be renewed only once.
+time, and each submission can be renewed only once. Submitting an unmodified baseline from
+`algorithms/baselines/` as your own method also fails preliminary validation; the same single renewal
+opportunity applies.
 
 ## 6. Scores and limits
 
