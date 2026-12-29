@@ -144,9 +144,11 @@ A correct `unzip -l` looks like this:
   README.md
 ```
 
-For an original method, keep these four supplied interface and service files byte-for-byte identical to
-the official versions in both the rebuild source and the exported algorithm image. Put custom
-implementation under `algorithms/methods/`. See the [organizer clarification in #16](https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues/16#issuecomment-7942471079).
+For an original method, keep these four supplied interface and service files
+(`algorithms/__init__.py`, `algorithms/base.py`, `algorithms/protocol.py` and `algorithms/service.py`)
+byte-for-byte identical to the official versions in both the rebuild source and the exported
+algorithm image. Put custom implementation under `algorithms/methods/`. See the [organizer
+clarification in #16](https://github.com/wsdm2027-cup/wsdm2027-cup.github.io/issues/16#issuecomment-7942471079).
 
 Do not wrap the five items in a second `submission/` directory, and do not add `data/`, `resources/`,
 `results/` or `.git/`.
@@ -158,7 +160,7 @@ development or test data. Keep the supplied interface and service files and the 
 settings. 
 
 **Size limit.** The total uncompressed size of all files in a submission, as reported by `unzip -l`,
-must not exceed **20 GB (20,000,000,000 bytes)**, including `algorithm-image.tar`, due to the
+must not exceed **20 GiB (21,474,836,480 bytes)**, including `algorithm-image.tar`, due to the
 evaluation resource limits.
 *Because of when this rule was announced, the limit applies only to submissions made after 10:00
 Hong Kong time (UTC+8) on Dec 29, 2026.*
@@ -176,8 +178,8 @@ A submission fails preliminary validation if:
 - the downloaded files fail integrity verification, exceed the size limit, or do not match the
   required folder layout;
 - the archive contains encrypted files or symbolic links;
-- any of the four supplied interface or service files differs from the official version in the
-  rebuild source or the exported image;
+- any of these four supplied files differs from the official version in the rebuild source or the
+  exported image;
 - `docker load` fails, the image fails to start, or the method entry point is missing;
 - any smoke test returns an error, including an individual task timing out, running out of memory or
   returning output in an invalid format; or
@@ -187,10 +189,13 @@ A submission fails preliminary validation if:
 A submission that fails preliminary validation is given one renewal opportunity: renewals are granted
 per submission, not per team, and each submission can be renewed only once. A renewal may replace any
 part of the submission, including the method and the algorithm image. The renewal must be submitted
-within 48 hours of the failure notification (and, like any submission, before the final submission
-deadline of Feb 5, 2027). A renewal does not count toward the five-submission limit and keeps the
-original submission time; a submission made before the mid-term cutoff remains eligible for the
-mid-term leaderboard after renewal, provided the renewal is completed before the final deadline.
+within 48 hours of the time stated on the renewal letter, which is the formal notification of the
+failure; check your email for it. The renewal letter contains a new submission link: open it,
+regenerate the output of `preflight.py`, and enter the new sharing link. The renewal must be submitted
+before the final submission deadline of Feb 5, 2027. A renewal does not count toward the
+five-submission limit and keeps the original submission time; a submission made before the mid-term
+cutoff remains eligible for the mid-term leaderboard after renewal, provided the renewal is completed
+before the final deadline.
 
 Submitting a supplied baseline from `algorithms/baselines/` or the supplied
 `algorithms/methods/example.py` as the final method fails preliminary validation, whether unchanged,
