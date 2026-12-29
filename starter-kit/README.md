@@ -155,6 +155,19 @@ its source. Do not include API keys or any other credentials, the official agent
 development or test data. Keep the supplied interface and service files and the template's container
 settings. 
 
+**Size limit.** The total uncompressed size of a submission must not exceed **20 GB**, due to the
+evaluation resource limits.
+*Because of when this rule was announced, the limit applies only to submissions made after 10:00
+Hong Kong time (UTC+8) on Dec 29, 2026.*
+
+**Preliminary validation and renewal.** After downloading the complete submission, the organizers
+verify file integrity, the size limit and the folder layout, then run a smoke test with one task per
+dataset (three tasks in total). A submission fails preliminary validation if the downloaded files fail
+verification, if any individual smoke test returns an error, or if the smoke test exceeds 2400 seconds
+(40 minutes). A submission that fails preliminary validation is given one renewal opportunity. A
+renewal does not count toward the five-submission limit and does not change the original submission
+time, and each submission can be renewed only once.
+
 ## 6. Scores and limits
 
 ALFWorld uses task success (0/1), WebShop its official reward (0–1), and HotpotQA normalized answer exact match (0/1). The final score is the average of the three dataset means.
